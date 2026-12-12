@@ -11,7 +11,7 @@ on:
         options: ["", gametime, vivid]
         default: ""
   schedule:
-    - cron: "0 14 * * *" # Daily at 14:00 UTC (06:00 PT / 09:00 ET)
+    - cron: "0 14 * * 1" # Weekly on Mondays at 14:00 UTC (06:00 PT / 09:00 ET)
 
 permissions:
   contents: write
