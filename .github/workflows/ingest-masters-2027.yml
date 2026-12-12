@@ -10,6 +10,8 @@ on:
         type: choice
         options: ["", gametime, vivid]
         default: ""
+  schedule:
+    - cron: "0 14 * * *" # Daily at 14:00 UTC (06:00 PT / 09:00 ET)
 
 permissions:
   contents: write
