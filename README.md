@@ -83,7 +83,6 @@ ticket-scraper/
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `ingest/fifa-world-cup-2026` | Manual | Crawl that collection (optional single source) |
-| `ingest/nfl-cowboys-at-seahawks-2026-12-07` | Manual | Crawl that collection |
 | `ingest/masters-2027` | Manual | Crawl that collection |
 | `ingest (reusable)` | Called by the above / manual | crawl → `dbt build --target prod` → publish → commit `data/`; alert + failure issues |
 | `ci/data-integration` | `data-integration/**`, `collections/**` | pytest, byte-compile, CLI smoke |
@@ -108,11 +107,11 @@ cp .env.example .env   # optional path overrides only; no secrets exist
 ```bash
 # Collections
 ticket-ingest collections list
-ticket-ingest collections validate nfl-cowboys-at-seahawks-2026-12-07
+ticket-ingest collections validate masters-2027
 
 # Crawl one collection (all its sources, or one)
 ticket-ingest crawl --collection fifa-world-cup-2026
-ticket-ingest crawl --collection nfl-cowboys-at-seahawks-2026-12-07 --source gametime
+ticket-ingest crawl --collection masters-2027 --source gametime
 
 # Warehouse
 cd dbt-transform && dbt build --target prod --profiles-dir . && cd ..

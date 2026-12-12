@@ -16,8 +16,7 @@ REPO = Path(__file__).resolve().parents[2]
 
 def test_repo_collections_load():
     slugs = [c.slug for c in list_collections()]
-    assert slugs == [
-        "fifa-world-cup-2026", "masters-2027", "nfl-cowboys-at-seahawks-2026-12-07"]
+    assert slugs == ["fifa-world-cup-2026", "masters-2027"]
 
 
 def test_fifa_config_covers_all_adapters():
@@ -29,30 +28,63 @@ def test_fifa_config_covers_all_adapters():
     assert c.expected_events("fifacollect") == 90
 
 
-def test_stubhub_warmup_urls_are_configured():
-    c = load_collection("nfl-cowboys-at-seahawks-2026-12-07")
+def test_stubhub_warmup_urls_are_configured(tmp_path):
+    toml = tmp_path / "sample-game.toml"
+    toml.write_text(
+        'slug = "sample-game"\n'
+        'title = "Sample Game"\n'
+        '[sources.stubhub]\n'
+        'mode = "event_urls"\n'
+        'warmup_urls = ["https://www.stubhub.com/"]\n'
+        '[[sources.stubhub.event_urls]]\n'
+        'event_key = "g1"\n'
+        'url = "https://www.stubhub.com/e/1"\n'
+        '[sources.gametime]\n'
+        'mode = "event_urls"\n'
+        'event_wait_selector = "[data-testid^=\'listing-card-\']"\n'
+        '[[sources.gametime.event_urls]]\n'
+        'event_key = "g1"\n'
+        'url = "https://gametime.co/e/1"\n'
+    )
+    c = load_collection(toml)
     configs = build_source_configs(c)
     assert configs["stubhub"]["warmup_urls"][0] == "https://www.stubhub.com/"
     assert configs["gametime"]["event_wait_selector"]
 
 
-def test_resolver_assigns_canonical_event_and_stamps_rows():
-    c = load_collection("nfl-cowboys-at-seahawks-2026-12-07")
+def test_resolver_assigns_canonical_event_and_stamps_rows(tmp_path):
+    toml = tmp_path / "sample-game.toml"
+    toml.write_text(
+        'slug = "sample-game"\n'
+        'title = "Sample Game"\n'
+        '[[events]]\n'
+        'key = "team-a-at-team-b"\n'
+        'name = "Team A at Team B"\n'
+        'participant_1 = "Team A"\n'
+        'participant_2 = "Team B"\n'
+        'source_event_ids = { gametime = "ext123" }\n'
+        '[sources.gametime]\n'
+        'mode = "event_urls"\n'
+        '[[sources.gametime.event_urls]]\n'
+        'event_key = "team-a-at-team-b"\n'
+        'url = "https://example.test/e"\n'
+    )
+    c = load_collection(toml)
     resolver = EventResolver(c)
-    event = Event(source="gametime", event_id_external="695daa7b5a70588e305211c4",
-                  event_url="https://example.test/e", event_name="Cowboys at Seahawks")
-    snap = MarketSnapshot(source="gametime", event_id_external="695daa7b5a70588e305211c4",
+    event = Event(source="gametime", event_id_external="ext123",
+                  event_url="https://example.test/e", event_name="Team A at Team B")
+    snap = MarketSnapshot(source="gametime", event_id_external="ext123",
                           crawl_ts_utc="2026-11-21T00:00:00Z", event_url="https://example.test/e",
                           lowest_price_cents=26100)
-    listing = Listing(source="gametime", event_id_external="695daa7b5a70588e305211c4",
+    listing = Listing(source="gametime", event_id_external="ext123",
                       crawl_ts_utc="2026-11-21T00:00:00Z", listing_price_cents=26100)
     other = Event(source="gametime", event_id_external="other-game",
-                  event_url="https://example.test/other", event_name="Giants at Seahawks")
+                  event_url="https://example.test/other", event_name="Other Game")
     out = resolver.assign_result(ParseResult(events=[event, other], snapshots=[snap], listings=[listing]))
-    assert [e.event_key for e in out.events] == ["dallas-cowboys-at-seattle-seahawks"]
-    assert out.events[0].team_1 == "Dallas Cowboys"
+    assert [e.event_key for e in out.events] == ["team-a-at-team-b"]
+    assert out.events[0].team_1 == "Team A"
     assert out.snapshots[0].collection_slug == c.slug
-    assert out.listings[0].event_key == "dallas-cowboys-at-seattle-seahawks"
+    assert out.listings[0].event_key == "team-a-at-team-b"
 
 
 def test_resolver_multi_session_event_without_participants():
