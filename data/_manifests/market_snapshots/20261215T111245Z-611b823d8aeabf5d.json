@@ -1,0 +1,21 @@
+{
+  "run_id": "20261215T111245Z-611b823d8aeabf5d",
+  "dataset": "market_snapshots",
+  "source": "masters-2027:gametime",
+  "written_at": "2026-12-15T11:12:45.146382+00:00",
+  "rows": 4,
+  "keys": [
+    "raw/market_snapshots/crawl_date=2026-12-15/part-2e5df98f9a1cdf33.parquet"
+  ],
+  "skipped_keys": [],
+  "covered_crawl_ts": [
+    "2026-12-15T11:12:04Z"
+  ],
+  "sources": [
+    "gametime"
+  ],
+  "collections": [
+    "masters-2027"
+  ],
+  "content_hash": "611b823d8aeabf5d"
+}

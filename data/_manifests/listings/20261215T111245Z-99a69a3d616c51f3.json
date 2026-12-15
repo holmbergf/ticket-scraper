@@ -1,0 +1,21 @@
+{
+  "run_id": "20261215T111245Z-99a69a3d616c51f3",
+  "dataset": "listings",
+  "source": "masters-2027:gametime",
+  "written_at": "2026-12-15T11:12:45.167878+00:00",
+  "rows": 1,
+  "keys": [
+    "raw/listings/crawl_date=2026-12-15/part-9df52c81973024a6.parquet"
+  ],
+  "skipped_keys": [],
+  "covered_crawl_ts": [
+    "2026-12-15T11:12:04Z"
+  ],
+  "sources": [
+    "gametime"
+  ],
+  "collections": [
+    "masters-2027"
+  ],
+  "content_hash": "99a69a3d616c51f3"
+}

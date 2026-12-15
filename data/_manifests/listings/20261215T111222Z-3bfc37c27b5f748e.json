@@ -1,0 +1,21 @@
+{
+  "run_id": "20261215T111222Z-3bfc37c27b5f748e",
+  "dataset": "listings",
+  "source": "masters-2027:vivid",
+  "written_at": "2026-12-15T11:12:22.167466+00:00",
+  "rows": 4,
+  "keys": [
+    "raw/listings/crawl_date=2026-12-15/part-fe8b34b0474d3ee5.parquet"
+  ],
+  "skipped_keys": [],
+  "covered_crawl_ts": [
+    "2026-12-15T11:12:04Z"
+  ],
+  "sources": [
+    "vivid"
+  ],
+  "collections": [
+    "masters-2027"
+  ],
+  "content_hash": "3bfc37c27b5f748e"
+}

@@ -1,0 +1,19 @@
+{
+  "run_id": "20261215T111221Z-b531b1d3c982827b",
+  "dataset": "events",
+  "source": "masters-2027:vivid",
+  "written_at": "2026-12-15T11:12:21.937926+00:00",
+  "rows": 4,
+  "keys": [],
+  "skipped_keys": [
+    "raw/events/source=vivid/part-cbfbcdb8b174f4e3.parquet"
+  ],
+  "covered_crawl_ts": [],
+  "sources": [
+    "vivid"
+  ],
+  "collections": [
+    "masters-2027"
+  ],
+  "content_hash": "b531b1d3c982827b"
+}
