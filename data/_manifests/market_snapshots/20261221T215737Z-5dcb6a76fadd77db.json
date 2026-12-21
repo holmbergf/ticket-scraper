@@ -1,0 +1,21 @@
+{
+  "run_id": "20261221T215737Z-5dcb6a76fadd77db",
+  "dataset": "market_snapshots",
+  "source": "masters-2027:vivid",
+  "written_at": "2026-12-21T21:57:37.655534+00:00",
+  "rows": 4,
+  "keys": [
+    "raw/market_snapshots/crawl_date=2026-12-21/part-0acbd0f0d8e4bfca.parquet"
+  ],
+  "skipped_keys": [],
+  "covered_crawl_ts": [
+    "2026-12-21T21:57:23Z"
+  ],
+  "sources": [
+    "vivid"
+  ],
+  "collections": [
+    "masters-2027"
+  ],
+  "content_hash": "5dcb6a76fadd77db"
+}
